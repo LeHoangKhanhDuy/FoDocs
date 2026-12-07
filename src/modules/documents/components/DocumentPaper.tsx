@@ -1,3 +1,4 @@
+import watermark from '@/assets/FINA_Logo.png'
 import { dateLabel, formatCurrency, formatNumber } from '@/lib/format'
 import { DOCUMENT_KINDS } from '@/modules/documents/types/documents.types'
 import type { Doc } from '@/modules/documents/types/documents.types'
@@ -8,13 +9,19 @@ interface Props {
 }
 export function DocumentPaper({ d }: Props) {
   return (
-    <article className="mx-auto min-h-[770px] max-w-[760px] bg-white p-9 leading-[1.55] wrap-anywhere text-[#172c22] max-[601px]:p-[14px] max-[601px]:text-[11px] print:text-[11pt] print:leading-[1.42] print:static print:block print:m-0 print:h-auto print:max-h-none print:min-h-0 print:w-full print:max-w-none print:overflow-visible print:border-0 print:bg-white print:p-0">
-      <header className="flex justify-between gap-3 border-b-2 border-emerald-800 pb-2.5 text-emerald-800 print:[print-color-adjust:exact]">
+    <article className="relative isolate mx-auto min-h-[770px] max-w-[760px] bg-white p-9 leading-[1.55] wrap-anywhere text-slate-900 [print-color-adjust:exact] max-[601px]:p-[14px] max-[601px]:text-[11px] print:text-[11pt] print:leading-[1.42] print:static print:block print:m-0 print:h-auto print:max-h-none print:min-h-0 print:w-full print:max-w-none print:overflow-visible print:border-0 print:bg-white print:box-decoration-clone print:p-[16mm]">
+      <img
+        src={watermark}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[65%] max-w-[130mm] -translate-1/2 select-none opacity-[0.075] print:fixed"
+      />
+      <header className="flex justify-between gap-3 border-b-2 border-[#2B7FFF] pb-2.5 text-[#2B7FFF] print:[print-color-adjust:exact]">
         <b>{d.supplier}</b>
         <span>{d.code}</span>
       </header>
       <p className="mt-2 text-right text-xs">Ngày {dateLabel(d.date)}</p>
-      <h1 className="my-6 text-center text-2xl font-bold uppercase max-[601px]:text-lg print:text-[18pt]">{d.title}</h1>
+      <h1 className="my-6 text-center text-2xl font-bold text-[#2B7FFF] uppercase max-[601px]:text-lg print:text-[18pt]">{d.title}</h1>
       <div className="mb-5 grid grid-cols-2 gap-5 [&_small]:block [&_small]:text-slate-500 [&_strong]:block print:[&_section]:break-inside-avoid">
         {[
           {
@@ -42,17 +49,13 @@ export function DocumentPaper({ d }: Props) {
             {p.email && <p>Email: {p.email}</p>}
             {p.address && <p>{p.address}</p>}
             {p.tax && <p>MST: {p.tax}</p>}
-            {p.rep && (
-              <p>
-                Đại diện: {p.rep}
-                {p.role && ' – ' + p.role}
-              </p>
-            )}
+            {p.rep && <p>Người đại diện: {p.rep}</p>}
+            {p.role && <p>Chức vụ: {p.role}</p>}
           </section>
         ))}
       </div>
       {d.schedule && (
-        <div className="my-[15px] flex justify-between gap-3 border-y border-emerald-100 bg-emerald-50 px-2.5 py-2 text-[.92em] print:break-inside-avoid">
+        <div className="my-[15px] flex justify-between gap-3 border-y border-[#2B7FFF]/25 bg-[#2B7FFF]/10 px-2.5 py-2 text-[.92em] print:break-inside-avoid">
           <b>
             {d.kind === DOCUMENT_KINDS[0]
               ? 'Hiệu lực báo giá'
@@ -69,7 +72,7 @@ export function DocumentPaper({ d }: Props) {
           </span>
         </div>
       )}
-      <table className="w-full border-collapse [&_:is(th,td)]:border [&_:is(th,td)]:border-slate-300 [&_:is(th,td)]:p-2 [&_:is(th,td)]:text-right [&_th]:bg-emerald-50 [&_tr>:first-child]:text-left print:[&_tr]:break-inside-avoid print:[&_th]:[print-color-adjust:exact]">
+      <table className="w-full border-collapse [&_:is(th,td)]:border [&_:is(th,td)]:border-slate-300 [&_:is(th,td)]:p-2 [&_:is(th,td)]:text-right [&_th]:bg-[#2B7FFF]/10 [&_tr>:first-child]:text-left print:[&_tr]:break-inside-avoid print:[&_th]:[print-color-adjust:exact]">
         <thead>
           <tr>
             {['Hạng mục', 'SL', 'Đơn giá (đ)', 'Thành tiền (đ)'].map((t) => (
@@ -100,7 +103,7 @@ export function DocumentPaper({ d }: Props) {
         </p>
       </div>
       <h3 className="break-after-avoid font-bold">{d.kind === DOCUMENT_KINDS[0] ? 'Điều kiện báo giá' : 'Điều khoản hợp đồng'}</h3>
-      <div className="whitespace-pre-line">
+      <div className="text-justify whitespace-pre-line">
         {d.schedule
           ? renderTerms(d)
               .trim()
@@ -109,10 +112,10 @@ export function DocumentPaper({ d }: Props) {
                 const [heading, ...body] = block.split('\n')
                 return (
                   <section
-                    className="my-2.5 print:break-inside-avoid [&_h4]:break-after-avoid [&_h4]:font-semibold [&_h4]:text-emerald-900 [&_p]:[orphans:3] [&_p]:[widows:3]"
+                    className="my-2.5 print:break-inside-avoid [&_h4]:break-after-avoid [&_h4]:font-semibold [&_h4]:text-[#225ba8] [&_p]:[orphans:3] [&_p]:[widows:3]"
                     key={i}
                   >
-                    <h4>
+                    <h4 className="text-left">
                       {d.kind === DOCUMENT_KINDS[0] ? '' : 'Điều '}
                       {i + 1}. {heading}
                     </h4>
@@ -125,12 +128,12 @@ export function DocumentPaper({ d }: Props) {
       <div className="mt-[30px] grid grid-cols-2 gap-5 text-center print:mt-5 print:break-inside-avoid [&_small]:block [&_strong]:mt-12 [&_strong]:block">
         <section>
           <b>Đại diện bên A</b>
-          <small>(Ký, ghi rõ họ tên)</small>
+          <small>(Ký, ghi rõ họ tên và đóng dấu)</small>
           <strong>{d.supplierRep}</strong>
         </section>
         <section>
-          <b>{d.kind === DOCUMENT_KINDS[0] ? 'Xác nhận của khách hàng' : 'Đại diện bên B'}</b>
-          <small>(Ký, ghi rõ họ tên)</small>
+          <b>Đại diện bên B</b>
+          <small>(Ký, ghi rõ họ tên và đóng dấu)</small>
           <strong>{d.representative}</strong>
         </section>
       </div>

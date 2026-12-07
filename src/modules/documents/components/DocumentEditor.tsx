@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { X, Printer, Pencil, Save, Eye } from 'lucide-react'
+import { X } from 'lucide-react'
 import { localDate } from '@/lib/format'
 import { DocumentFields } from '@/modules/documents/components/DocumentFields'
 import { DocumentPaper } from '@/modules/documents/components/DocumentPaper'
 import { PricingFields } from '@/modules/documents/components/PricingFields'
 import { ScheduleFields } from '@/modules/documents/components/ScheduleFields'
 import { useDocumentForm } from '@/modules/documents/hooks/useDocumentForm'
-import type { Doc } from '@/modules/documents/types/documents.types'
+import { TEMPLATE_LABELS, type Doc } from '@/modules/documents/types/documents.types'
 import { DOCUMENT_TEMPLATES, scheduleFor } from '@/modules/documents/utils/templates.utils'
 interface Props {
   initial: Doc
@@ -20,6 +20,14 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
   const dialog = useRef<HTMLDialogElement>(null)
   const [closing, setClosing] = useState(false)
   const closeDrawer = () => setClosing(true)
+  useEffect(() => {
+    if (!view) return
+    const previousTitle = document.title
+    document.title = `${TEMPLATE_LABELS[d.kind]}_${d.code.trim()}`.replace(/[<>:"/\\|?*]/g, '-')
+    return () => {
+      document.title = previousTitle
+    }
+  }, [view, d.kind, d.code])
   useEffect(() => {
     const el = dialog.current
     el?.showModal()
@@ -105,14 +113,12 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
               className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
               onClick={() => show(false)}
             >
-              <Pencil size={16} />
               Chỉnh sửa
             </button>
             <button
               className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
               onClick={() => window.print()}
             >
-              <Printer size={16} />
               In / Lưu PDF
             </button>
           </>
@@ -123,7 +129,6 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
               if (valid()) show(true)
             }}
           >
-            <Eye size={16} />
             Xem trước
           </button>
         )}
@@ -133,7 +138,6 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
             if (valid()) onSave(d)
           }}
         >
-          <Save size={16} />
           Lưu tài liệu
         </button>
       </footer>

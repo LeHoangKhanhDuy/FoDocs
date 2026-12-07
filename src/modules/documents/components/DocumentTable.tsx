@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn'
 import { formatCurrency, dateLabel } from '@/lib/format'
 import { DOCUMENT_KINDS, type Doc, type Status } from '@/modules/documents/types/documents.types'
 import { total } from '@/modules/documents/utils/pricing.utils'
-const COLUMNS = ['Tên tài liệu', 'Khách hàng', 'Ngày lập', 'Trạng thái', '']
+const COLUMNS = ['Tên tài liệu', 'Khách hàng', 'Ngày lập', 'Tổng tiền', 'Trạng thái', '']
 const STATUS_TONE: Record<Status, BadgeProps['tone']> = { 'Bản nháp': 'violet', 'Đã gửi': 'info', 'Đã duyệt': 'primary' }
 interface Props {
   rows: Doc[]
@@ -18,7 +18,9 @@ export const DocumentTable = memo(function DocumentTable({ rows, onOpen }: Props
         <thead>
           <tr>
             {COLUMNS.map((t) => (
-              <th key={t}>{t}</th>
+              <th key={t} scope="col" className={cn(t === 'Tổng tiền' && 'text-center')}>
+                {t}
+              </th>
             ))}
           </tr>
         </thead>
@@ -27,7 +29,7 @@ export const DocumentTable = memo(function DocumentTable({ rows, onOpen }: Props
             <tr key={d.id} onClick={() => onOpen(d)} className="cursor-pointer">
               <td>
                 <button
-                  className="flex items-center gap-3 text-left [&_b]:block [&_b]:text-[13px] [&_b]:font-semibold [&_b]:text-slate-800 [&_small]:mt-1 [&_small]:block [&_small]:text-[11px] [&_small]:text-slate-500 [&_i]:mx-1 [&_i]:not-italic"
+                  className="flex items-center gap-3 text-left [&_b]:block [&_b]:text-[13px] [&_b]:font-semibold [&_b]:text-slate-800 [&_small]:mt-1 [&_small]:block [&_small]:text-[11px] [&_small]:text-slate-500"
                   onClick={(e) => {
                     e.stopPropagation()
                     onOpen(d)
@@ -43,14 +45,13 @@ export const DocumentTable = memo(function DocumentTable({ rows, onOpen }: Props
                   </span>
                   <span>
                     <b>{d.title}</b>
-                    <small>
-                      {d.code} <i>·</i> {formatCurrency(total(d))}
-                    </small>
+                    <small>{d.code}</small>
                   </span>
                 </button>
               </td>
               <td>{d.client}</td>
               <td>{dateLabel(d.date)}</td>
+              <td className="text-center font-semibold tabular-nums">{formatCurrency(total(d))}</td>
               <td>
                 <Badge dot tone={STATUS_TONE[d.status]}>
                   {d.status}
