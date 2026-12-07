@@ -25,7 +25,12 @@ export function validateDocument(d: Doc, docs: Doc[]): FieldErrors {
     if (d[key]?.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[key].trim())) errors[key] = 'Nhập email đúng định dạng, ví dụ ten@congty.vn.'
   }
   d.items.forEach((item, i) => {
-    required('name-' + i, item.name, 'tên hạng mục')
+    const task = d.kind === 'Báo giá'
+    required('name-' + i, item.name, task ? 'tên công việc' : 'tên hạng mục')
+    if (task) {
+      integer('completionDays-' + i, item.completionDays ?? NaN, 'thời gian hoàn thành', 1)
+      integer('warrantyDays-' + i, item.warrantyDays ?? NaN, 'thời gian bảo hành', 0)
+    }
     integer('price-' + i, item.price, 'đơn giá', 0)
     integer('quantity-' + i, item.quantity, 'số lượng', 1)
   })

@@ -57,7 +57,13 @@ export function useDocumentsPage() {
     },
     [reset],
   )
-  const create = useCallback((kind: Kind = DOCUMENT_KINDS[0]) => setEditor({ mode: 'create', document: createDocument(kind, undefined, docs) }), [docs])
+  const create = useCallback(
+    (kind: Kind = DOCUMENT_KINDS[0]) => {
+      const document = createDocument(kind, undefined, docs)
+      setEditor({ mode: 'create', document })
+    },
+    [docs],
+  )
   const open = useCallback((d: Doc) => setEditor({ mode: 'preview', document: d }), []),
     close = useCallback(() => setEditor(null), [])
   const save = useCallback(

@@ -8,6 +8,7 @@ interface Props {
   d: Doc
 }
 export function DocumentPaper({ d }: Props) {
+  const tasks = d.kind === 'Báo giá'
   return (
     <article className="relative isolate mx-auto min-h-[770px] max-w-[760px] bg-white p-9 leading-[1.55] wrap-anywhere text-slate-900 [print-color-adjust:exact] max-[601px]:p-[14px] max-[601px]:text-[11px] print:text-[11pt] print:leading-[1.42] print:static print:block print:m-0 print:h-auto print:max-h-none print:min-h-0 print:w-full print:max-w-none print:overflow-visible print:border-0 print:bg-white print:box-decoration-clone print:p-[16mm]">
       <img
@@ -75,26 +76,52 @@ export function DocumentPaper({ d }: Props) {
       <table className="w-full border-collapse [&_:is(th,td)]:border [&_:is(th,td)]:border-slate-300 [&_:is(th,td)]:p-2 [&_:is(th,td)]:text-right [&_th]:bg-[#2B7FFF]/10 [&_tr>:first-child]:text-left print:[&_tr]:break-inside-avoid print:[&_th]:[print-color-adjust:exact]">
         <thead>
           <tr>
-            {['Hạng mục', 'SL', 'Đơn giá (đ)', 'Thành tiền (đ)'].map((t) => (
-              <th key={t}>{t}</th>
-            ))}
+            {(tasks ? ['Tên công việc', 'Hoàn thành', 'Bảo hành sau nghiệm thu', 'SL', 'Đơn giá (đ)', 'Thành tiền (đ)'] : ['Hạng mục', 'SL', 'Đơn giá (đ)', 'Thành tiền (đ)']).map(
+              (t) => (
+                <th key={t} scope="col" className={t === 'SL' ? 'whitespace-nowrap' : undefined}>
+                  {t}
+                </th>
+              ),
+            )}
           </tr>
         </thead>
         <tbody>
           {d.items.map((it, i) => (
             <tr key={i}>
               <td>{it.name}</td>
-              <td>{it.quantity}</td>
+              {tasks && (
+                <>
+                  <td>{it.completionDays == null ? '—' : it.completionDays + ' ngày'}</td>
+                  <td>{it.warrantyDays == null ? '—' : it.warrantyDays === 0 ? 'Không bảo hành' : it.warrantyDays + ' ngày'}</td>
+                </>
+              )}
+              <td className="whitespace-nowrap">{it.quantity}</td>
               <td>{formatNumber(it.price)}</td>
               <td>{formatNumber(it.price * it.quantity)}</td>
             </tr>
           ))}
         </tbody>
+        {tasks && (
+          <tfoot className="bg-[#2B7FFF]/5 font-semibold print:table-row-group">
+            <tr>
+              <th scope="row">Tổng cộng</th>
+              <td className="whitespace-nowrap">
+                {d.items.every((item) => item.completionDays != null) ? formatNumber(d.items.reduce((sum, item) => sum + (item.completionDays ?? 0), 0)) + ' ngày' : '—'}
+              </td>
+              <td />
+              <td className="whitespace-nowrap">{formatNumber(d.items.reduce((sum, item) => sum + item.quantity, 0))}</td>
+              <td />
+              <td className="whitespace-nowrap">{formatNumber(subtotal(d))}</td>
+            </tr>
+          </tfoot>
+        )}
       </table>
       <div className="mt-2.5 mb-[15px] ml-auto max-w-[280px] print:break-inside-avoid [&_p]:flex [&_p]:justify-between [&_p]:gap-3 [&_p:last-child]:border-t [&_p:last-child]:border-slate-300 [&_p:last-child]:pt-1">
-        <p>
-          Tạm tính <b>{formatCurrency(subtotal(d))}</b>
-        </p>
+        {!tasks && (
+          <p>
+            Tạm tính <b>{formatCurrency(subtotal(d))}</b>
+          </p>
+        )}
         <p>
           Thuế ({d.tax}%) <b>{formatCurrency(total(d) - subtotal(d))}</b>
         </p>

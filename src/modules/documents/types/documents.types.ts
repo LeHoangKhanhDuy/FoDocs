@@ -21,6 +21,8 @@ export type Status = (typeof DOCUMENT_STATUSES)[number]
 export interface Item {
   name: string
   quantity: number
+  completionDays?: number
+  warrantyDays?: number
   price: number
 }
 export interface Doc {
