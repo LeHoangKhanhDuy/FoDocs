@@ -1,12 +1,15 @@
+import { FormInput } from '@/components/ui/FormInput'
+import type { FieldErrors } from '@/modules/documents/utils/validation.utils'
 import { DocumentDateField } from '@/modules/documents/components/DocumentDateField'
 import { ChoiceGroup } from '@/components/ui/ChoiceGroup'
 import { DOCUMENT_KINDS, TEMPLATE_LABELS, DOCUMENT_STATUSES, type Kind, type Doc } from '@/modules/documents/types/documents.types'
 interface Props {
+  errors: FieldErrors
   d: Doc
   patch: (v: Partial<Doc>) => void
   changeKind: (v: Kind) => void
 }
-export function DocumentFields({ d, patch, changeKind }: Props) {
+export function DocumentFields({ d, patch, changeKind, errors }: Props) {
   const field = (
     label: string,
     key:
@@ -26,10 +29,16 @@ export function DocumentFields({ d, patch, changeKind }: Props) {
       | 'supplierRep',
     required = false,
   ) => (
-    <label>
-      {label}
-      <input required={required} type={key.endsWith('Email') ? 'email' : 'text'} value={d[key] ?? ''} onChange={(e) => patch({ [key]: e.target.value })} />
-    </label>
+    <FormInput
+      name={key}
+      label={label}
+      error={errors[key]}
+      placeholder={key.endsWith('Email') ? 'Ví dụ: lienhe@congty.vn' : 'Nhập ' + label.toLocaleLowerCase('vi')}
+      required={required}
+      type={key.endsWith('Email') ? 'email' : 'text'}
+      value={d[key] ?? ''}
+      onChange={(e) => patch({ [key]: e.target.value })}
+    />
   )
   return (
     <>
@@ -52,18 +61,18 @@ export function DocumentFields({ d, patch, changeKind }: Props) {
         {field('Tên đơn vị', 'supplier', true)}
         {field('Mã số thuế', 'supplierTax')}
         {field('Địa chỉ', 'supplierAddress')}
-        {field('Người đại diện', 'supplierRep')}
+        {field('Người đại diện', 'supplierRep', true)}
         {field('Chức vụ', 'supplierRole')}
-        {field('Email liên hệ', 'supplierEmail')}
+        {field('Email liên hệ', 'supplierEmail', true)}
       </div>
       <h3>{d.kind === 'Hợp đồng mua bán' ? 'Bên mua' : 'Khách hàng'}</h3>
       <div className="grid grid-cols-2 gap-3 max-[601px]:grid-cols-1">
         {field('Tên khách hàng', 'client', true)}
         {field('Mã số thuế', 'taxId')}
         {field('Địa chỉ', 'address')}
-        {field('Người đại diện', 'representative')}
+        {field('Người đại diện', 'representative', true)}
         {field('Chức vụ', 'clientRole')}
-        {field('Email liên hệ', 'clientEmail')}
+        {field('Email liên hệ', 'clientEmail', true)}
       </div>
     </>
   )

@@ -57,13 +57,13 @@ export function useDocumentsPage() {
     },
     [reset],
   )
-  const create = useCallback((kind: Kind = DOCUMENT_KINDS[0]) => setEditor({ mode: 'create', document: createDocument(kind) }), [])
+  const create = useCallback((kind: Kind = DOCUMENT_KINDS[0]) => setEditor({ mode: 'create', document: createDocument(kind, undefined, docs) }), [docs])
   const open = useCallback((d: Doc) => setEditor({ mode: 'preview', document: d }), []),
     close = useCallback(() => setEditor(null), [])
   const save = useCallback(
-    (d: Doc) => {
+    async (d: Doc) => {
       try {
-        setDocs(documentsService.saveDocument(d))
+        setDocs(await documentsService.saveDocument(d))
         close()
         toast.success('Đã lưu tài liệu “' + d.title + '”')
         return true

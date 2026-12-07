@@ -1,33 +1,37 @@
+import { FormInput } from '@/components/ui/FormInput'
+import type { FieldErrors } from '@/modules/documents/utils/validation.utils'
 import { DocumentDateField } from '@/modules/documents/components/DocumentDateField'
 import { DOCUMENT_KINDS, type Doc, type Schedule } from '@/modules/documents/types/documents.types'
 interface Props {
+  errors: FieldErrors
   d: Doc
   patch: (v: Partial<Doc>) => void
 }
-export function ScheduleFields({ d, patch }: Props) {
+export function ScheduleFields({ d, patch, errors }: Props) {
   function scheduleField(label: string, key: Exclude<keyof Schedule, 'start' | 'end'>, min = 1, max?: number) {
     const s = d.schedule
     if (!s) return null
     return (
-      <label>
-        {label}
-        <input
-          type="number"
-          required
-          value={s[key]}
-          min={min}
-          max={max}
-          step={1}
-          onChange={(e) =>
-            patch({
-              schedule: {
-                ...s,
-                [key]: Number(e.target.value),
-              },
-            })
-          }
-        />
-      </label>
+      <FormInput
+        name={key}
+        label={label}
+        error={errors[key]}
+        placeholder={'Nhập ' + label.toLocaleLowerCase('vi')}
+        type="number"
+        required
+        value={Number.isFinite(s[key]) ? s[key] : ''}
+        min={min}
+        max={max}
+        step={1}
+        onChange={(e) =>
+          patch({
+            schedule: {
+              ...s,
+              [key]: e.target.valueAsNumber,
+            },
+          })
+        }
+      />
     )
   }
   const schedule = d.schedule

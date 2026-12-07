@@ -13,10 +13,25 @@ const CODE_PREFIX: Record<Kind, string> = { 'Báo giá': 'FSBG', 'Hợp đồng 
 export function documentCode(kind: Kind, date: string) {
   return CODE_PREFIX[kind] + date.replaceAll('-', '')
 }
-export function createDocument(kind: Kind, date = localDate()): Doc {
+function sequenceNumber(code: string, base: string) {
+  if (code === base) return 1
+  if (!code.startsWith(base + '-')) return 0
+  const suffix = code.slice(base.length + 1)
+  const n = Number(suffix)
+  return Number.isSafeInteger(n) && n >= 2 && suffix === String(n).padStart(2, '0') ? n : 0
+}
+export function hasAutomaticCode(doc: Doc) {
+  return sequenceNumber(doc.code, documentCode(doc.kind, doc.date)) > 0
+}
+export function nextDocumentCode(kind: Kind, date: string, docs: Doc[], excludeId?: string) {
+  const base = documentCode(kind, date)
+  const last = docs.reduce((max, doc) => (doc.id === excludeId ? max : Math.max(max, sequenceNumber(doc.code.trim(), base))), 0)
+  return last === 0 ? base : base + '-' + String(last + 1).padStart(2, '0')
+}
+export function createDocument(kind: Kind, date = localDate(), docs: Doc[] = [], excludeId?: string): Doc {
   return {
     id: crypto.randomUUID(),
-    code: documentCode(kind, date),
+    code: nextDocumentCode(kind, date, docs, excludeId),
     title: kind === 'Báo giá' ? 'Báo giá' : TEMPLATE_LABELS[kind],
     kind,
     status: 'Bản nháp',
@@ -33,7 +48,7 @@ export function createDocument(kind: Kind, date = localDate()): Doc {
       {
         name: DEFAULT_ITEM_NAME[kind],
         quantity: 1,
-        price: 0,
+        price: NaN,
       },
     ],
     tax: 0,

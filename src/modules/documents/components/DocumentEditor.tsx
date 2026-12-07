@@ -11,12 +11,12 @@ import { DOCUMENT_TEMPLATES, scheduleFor } from '@/modules/documents/utils/templ
 interface Props {
   initial: Doc
   docs: Doc[]
-  onSave: (d: Doc) => boolean
+  onSave: (d: Doc) => Promise<boolean>
   onClose: () => void
   preview: boolean
 }
 export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Props) {
-  const { d, view, show, patch, error, valid, changeKind, form } = useDocumentForm(initial, docs, preview)
+  const { d, view, show, patch, errors, valid, changeKind, form } = useDocumentForm(initial, docs, preview)
   const dialog = useRef<HTMLDialogElement>(null)
   const [closing, setClosing] = useState(false)
   const closeDrawer = () => setClosing(true)
@@ -55,15 +55,16 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
       ) : (
         <form
           ref={form}
+          noValidate
           onSubmit={(e) => {
             e.preventDefault()
             if (valid()) onSave(d)
           }}
           className="overflow-auto px-[22px] pb-[22px] [&_h3]:mt-5 [&_h3]:mb-2.5 [&_h3]:text-base [&_h3]:font-semibold [&_label]:grid [&_label]:gap-1 [&_label]:text-xs [&_label]:text-slate-700 [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-slate-300 [&_input]:px-2.5 [&_input]:py-2 [&_input]:text-sm [&_textarea]:w-full [&_textarea]:rounded-md [&_textarea]:border [&_textarea]:border-slate-300 [&_textarea]:p-2.5 [&_summary]:mb-2 [&_summary]:cursor-pointer [&_summary]:font-semibold [&_summary]:text-emerald-700"
         >
-          <DocumentFields d={d} patch={patch} changeKind={changeKind} />
-          <ScheduleFields d={d} patch={patch} />
-          <PricingFields d={d} patch={patch} />
+          <DocumentFields errors={errors} d={d} patch={patch} changeKind={changeKind} />
+          <ScheduleFields errors={errors} d={d} patch={patch} />
+          <PricingFields errors={errors} d={d} patch={patch} />
           <h3>Điều khoản</h3>
           <details open={d.schedule ? undefined : true}>
             <summary>Chỉnh nội dung điều khoản</summary>
@@ -72,7 +73,7 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
                 Mỗi điều gồm một dòng tiêu đề và nội dung bên dưới. Cách các điều bằng một dòng trống. Các trường trong dấu ngoặc kép nhọn được điền tự động khi in.
               </p>
             )}
-            <textarea aria-label="Nội dung điều khoản" rows={7} value={d.terms} onChange={(e) => patch({ terms: e.target.value })} />
+            <textarea placeholder="Nhập nội dung điều khoản" aria-label="Nội dung điều khoản" rows={7} value={d.terms} onChange={(e) => patch({ terms: e.target.value })} />
           </details>
           {!d.schedule && (
             <button
@@ -90,11 +91,7 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
           )}
         </form>
       )}
-      {error && (
-        <p className="px-[22px] py-1.5 text-rose-700" role="alert">
-          {error}
-        </p>
-      )}
+
       <footer className="flex items-center justify-end gap-2 border-t border-slate-200 px-[22px] py-[14px] max-[601px]:flex-wrap max-[601px]:p-2.5 print:hidden">
         <button
           className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 mr-auto"
@@ -133,7 +130,7 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
         <button
           className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold bg-primary-600 text-white hover:bg-primary-700"
           onClick={() => {
-            if (view || valid()) onSave(d)
+            if (valid()) onSave(d)
           }}
         >
           <Save size={16} />

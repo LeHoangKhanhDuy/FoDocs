@@ -17,6 +17,7 @@ export function DocumentDateField({ label, value, min, max, onChange }: Props) {
       {label}
       <DatePicker
         side="auto"
+        placeholder="dd/mm/yyyy"
         value={asLocalDay(value)}
         minDate={asLocalDay(min)}
         maxDate={asLocalDay(max)}

@@ -1,12 +1,15 @@
+import { FormInput } from '@/components/ui/FormInput'
+import type { FieldErrors } from '@/modules/documents/utils/validation.utils'
 import { Plus, Trash2 } from 'lucide-react'
 import { formatCurrency, formatNumber, dateLabel } from '@/lib/format'
 import { DOCUMENT_KINDS, type Doc } from '@/modules/documents/types/documents.types'
 import { total } from '@/modules/documents/utils/pricing.utils'
 interface Props {
+  errors: FieldErrors
   d: Doc
   patch: (v: Partial<Doc>) => void
 }
-export function PricingFields({ d, patch }: Props) {
+export function PricingFields({ d, patch, errors }: Props) {
   return (
     <>
       <h3>{d.kind === 'Hợp đồng mua bán' ? 'Danh mục mua bán' : 'Hạng mục dịch vụ'}</h3>
@@ -21,29 +24,38 @@ export function PricingFields({ d, patch }: Props) {
           key={i}
         >
           {(['name', 'quantity', 'price'] as const).map((k, j) => (
-            <label key={k}>
-              {['Tên hạng mục', 'Số lượng', 'Đơn giá (đ)'][j]}
-              <input
-                required
-                type={k === 'quantity' ? 'number' : 'text'}
-                inputMode={k === 'price' ? 'numeric' : undefined}
-                min={j === 1 ? 1 : 0}
-                step="1"
-                value={k === 'price' ? formatNumber(it.price) : it[k]}
-                onChange={(e) =>
-                  patch({
-                    items: d.items.map((v, n) =>
-                      n === i
-                        ? {
-                            ...v,
-                            [k]: k === 'price' ? Number(e.target.value.replace(/[^\d]/g, '')) : k === 'quantity' ? Number(e.target.value) : e.target.value,
-                          }
-                        : v,
-                    ),
-                  })
-                }
-              />
-            </label>
+            <FormInput
+              key={k}
+              name={k + '-' + i}
+              error={errors[k + '-' + i]}
+              label={['Tên hạng mục', 'Số lượng', 'Đơn giá (đ)'][j]}
+              placeholder={['Nhập tên hạng mục', 'Nhập số lượng', 'Nhập đơn giá'][j]}
+              required
+              type={k === 'quantity' ? 'number' : 'text'}
+              inputMode={k === 'price' ? 'numeric' : undefined}
+              min={j === 1 ? 1 : 0}
+              step="1"
+              value={k === 'name' ? it.name : !Number.isFinite(it[k]) ? '' : k === 'price' ? formatNumber(it.price) : it.quantity}
+              onChange={(e) =>
+                patch({
+                  items: d.items.map((v, n) =>
+                    n === i
+                      ? {
+                          ...v,
+                          [k]:
+                            k === 'price'
+                              ? e.target.value.replace(/[.\s]/g, '').match(/^\d+$/)
+                                ? Number(e.target.value.replace(/[.\s]/g, ''))
+                                : NaN
+                              : k === 'quantity'
+                                ? e.target.valueAsNumber
+                                : e.target.value,
+                        }
+                      : v,
+                  ),
+                })
+              }
+            />
           ))}
           <button type="button" aria-label="Xóa hạng mục" disabled={d.items.length === 1} onClick={() => patch({ items: d.items.filter((_, n) => n !== i) })}>
             <Trash2 size={17} />
@@ -55,7 +67,7 @@ export function PricingFields({ d, patch }: Props) {
         type="button"
         onClick={() =>
           patch({
-            items: [...d.items, { name: '', quantity: 1, price: 0 }],
+            items: [...d.items, { name: '', quantity: 1, price: NaN }],
           })
         }
       >
@@ -63,10 +75,18 @@ export function PricingFields({ d, patch }: Props) {
         Thêm hạng mục
       </button>
       <div className="grid grid-cols-2 gap-3 max-[601px]:grid-cols-1 mt-4">
-        <label>
-          Thuế (%)
-          <input type="number" min="0" max="100" step="0.01" value={d.tax} onChange={(e) => patch({ tax: Number(e.target.value) })} />
-        </label>
+        <FormInput
+          label="Thuế (%)"
+          name="tax"
+          error={errors.tax}
+          placeholder="Nhập thuế suất"
+          type="number"
+          min="0"
+          max="100"
+          step="0.01"
+          value={d.tax}
+          onChange={(e) => patch({ tax: Number(e.target.value) })}
+        />
         <label>
           Tổng cộng<strong>{formatCurrency(total(d))}</strong>
         </label>
