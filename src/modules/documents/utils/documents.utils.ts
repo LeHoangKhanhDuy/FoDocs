@@ -9,17 +9,18 @@ export const DEFAULT_ITEM_NAME: Record<Kind, string> = {
   'Hợp đồng thuê': 'Cho thuê website trọn kỳ',
   'Hợp đồng sử dụng': 'Quyền sử dụng website',
 }
-export function createDocument(kind: Kind, docs: Doc[]): Doc {
-  const codes: Record<Kind, string> = { 'Báo giá': 'BG', 'Hợp đồng thiết kế': 'TK', 'Hợp đồng mua bán': 'MB', 'Hợp đồng sử dụng': 'SD', 'Hợp đồng thuê': 'TH' }
-  const prefix = codes[kind] + '-' + new Date().getFullYear() + '-'
-  const seq = Math.max(0, ...docs.filter((d) => d.code.startsWith(prefix)).map((d) => Number(d.code.slice(prefix.length)) || 0)) + 1
+const CODE_PREFIX: Record<Kind, string> = { 'Báo giá': 'FSBG', 'Hợp đồng thiết kế': 'FSTK', 'Hợp đồng mua bán': 'FSMB', 'Hợp đồng sử dụng': 'FSSD', 'Hợp đồng thuê': 'TH' }
+export function documentCode(kind: Kind, date: string) {
+  return CODE_PREFIX[kind] + date.replaceAll('-', '')
+}
+export function createDocument(kind: Kind, date = localDate()): Doc {
   return {
     id: crypto.randomUUID(),
-    code: prefix + String(seq).padStart(3, '0'),
+    code: documentCode(kind, date),
     title: kind === 'Báo giá' ? 'Báo giá' : TEMPLATE_LABELS[kind],
     kind,
     status: 'Bản nháp',
-    date: localDate(),
+    date,
     client: '',
     address: '',
     taxId: '',
@@ -37,6 +38,6 @@ export function createDocument(kind: Kind, docs: Doc[]): Doc {
     ],
     tax: 0,
     terms: DOCUMENT_TEMPLATES[kind],
-    schedule: scheduleFor(kind, localDate()),
+    schedule: scheduleFor(kind, date),
   }
 }

@@ -1,3 +1,4 @@
+import { DocumentDateField } from '@/modules/documents/components/DocumentDateField'
 import { ChoiceGroup } from '@/components/ui/ChoiceGroup'
 import { DOCUMENT_KINDS, TEMPLATE_LABELS, DOCUMENT_STATUSES, type Kind, type Doc } from '@/modules/documents/types/documents.types'
 interface Props {
@@ -11,7 +12,6 @@ export function DocumentFields({ d, patch, changeKind }: Props) {
     key:
       | 'code'
       | 'title'
-      | 'date'
       | 'client'
       | 'address'
       | 'taxId'
@@ -28,12 +28,7 @@ export function DocumentFields({ d, patch, changeKind }: Props) {
   ) => (
     <label>
       {label}
-      <input
-        required={required}
-        type={key === 'date' ? 'date' : key.endsWith('Email') ? 'email' : 'text'}
-        value={d[key] ?? ''}
-        onChange={(e) => patch({ [key]: e.target.value })}
-      />
+      <input required={required} type={key.endsWith('Email') ? 'email' : 'text'} value={d[key] ?? ''} onChange={(e) => patch({ [key]: e.target.value })} />
     </label>
   )
   return (
@@ -49,7 +44,7 @@ export function DocumentFields({ d, patch, changeKind }: Props) {
         />
         {field('Mã tài liệu', 'code', true)}
         {field('Tên tài liệu', 'title', true)}
-        {field('Ngày lập', 'date', true)}
+        <DocumentDateField label="Ngày lập" value={d.date} onChange={(date) => patch({ date })} />
         <ChoiceGroup label="Trạng thái" options={DOCUMENT_STATUSES} value={d.status} onChange={(status) => patch({ status })} />
       </div>
       <h3>{d.kind === 'Hợp đồng mua bán' ? 'Bên bán' : 'Bên cung cấp'}</h3>
