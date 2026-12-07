@@ -76,7 +76,7 @@ export function DocumentPaper({ d }: Props) {
       <table className="w-full border-collapse [&_:is(th,td)]:border [&_:is(th,td)]:border-slate-300 [&_:is(th,td)]:p-2 [&_:is(th,td)]:text-right [&_th]:bg-[#2B7FFF]/10 [&_tr>:first-child]:text-left print:[&_tr]:break-inside-avoid print:[&_th]:[print-color-adjust:exact]">
         <thead>
           <tr>
-            {(tasks ? ['Tên công việc', 'Hoàn thành', 'Bảo hành sau nghiệm thu', 'SL', 'Đơn giá (đ)', 'Thành tiền (đ)'] : ['Hạng mục', 'SL', 'Đơn giá (đ)', 'Thành tiền (đ)']).map(
+            {(tasks ? ['Tên công việc', 'Hoàn thành', 'Bảo hành', 'SL', 'Đơn giá (đ)', 'Thành tiền (đ)'] : ['Hạng mục', 'SL', 'Đơn giá (đ)', 'Thành tiền (đ)']).map(
               (t) => (
                 <th key={t} scope="col" className={t === 'SL' ? 'whitespace-nowrap' : undefined}>
                   {t}
