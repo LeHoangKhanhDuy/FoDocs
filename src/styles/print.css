@@ -1,0 +1,79 @@
+@page {
+  size: A4;
+  margin: 16mm;
+}
+@media print {
+  html,
+  body,
+  #root,
+  .app {
+    background: white !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .document-app > .app,
+  [data-sonner-toaster],
+  .dialog-head,
+  .dialog-foot,
+  .toast {
+    display: none !important;
+  }
+  .editor-dialog[open],
+  .paper-wrap,
+  .paper {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
+    border: 0 !important;
+  }
+  .editor-dialog::backdrop {
+    display: none;
+  }
+  .paper {
+    font-size: 11pt;
+  }
+  .paper h1 {
+    font-size: 18pt;
+  }
+  .paper tr,
+  .sign,
+  .totals,
+  .parties section {
+    break-inside: avoid;
+  }
+  .paper th,
+  .paper header {
+    print-color-adjust: exact;
+  }
+  .paper h3 {
+    break-after: avoid;
+  }
+  .paper thead {
+    display: table-header-group;
+  }
+}
+
+@media print {
+  .article {
+    break-inside: avoid;
+  }
+  .paper {
+    line-height: 1.42;
+  }
+  .sign {
+    margin-top: 20px;
+  }
+  .period {
+    break-inside: avoid;
+  }
+}

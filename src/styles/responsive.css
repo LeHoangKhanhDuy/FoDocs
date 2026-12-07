@@ -1,0 +1,155 @@
+@media (max-width: 1150px) {
+  aside {
+    width: 190px;
+  }
+  .workspace {
+    margin-left: 190px;
+  }
+  main {
+    padding: 22px 20px;
+  }
+  .top {
+    padding-inline: 20px;
+  }
+  .docs td,
+  .docs th {
+    padding-inline: 7px;
+  }
+  .docs td:first-child,
+  .docs th:first-child {
+    padding-left: 14px;
+  }
+  .stats {
+    gap: 10px;
+  }
+  .doc-title b {
+    white-space: normal;
+  }
+  .art {
+    width: 39%;
+  }
+}
+@media (width > 850px) {
+  .app[data-collapsed='true'] > aside {
+    display: none;
+  }
+  .app[data-collapsed='true'] > .workspace {
+    margin-left: 0;
+  }
+}
+@media (max-width: 850px) {
+  aside {
+    transform: translateX(-100%);
+  }
+  aside.open {
+    transform: translateX(0);
+  }
+  .workspace {
+    margin: 0;
+  }
+  .desktop-toggle {
+    display: none;
+  }
+  .mobile-toggle {
+    display: inline-flex;
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #193b2d66;
+    z-index: 4;
+  }
+  .art {
+    width: 40%;
+  }
+}
+@media (max-width: 600px) {
+  main {
+    padding: 14px 12px;
+  }
+  .top {
+    height: 52px;
+    padding: 0 12px;
+  }
+  .top > div {
+    gap: 7px;
+    font-size: 10px;
+  }
+  .top .account {
+    font-size: 0;
+  }
+  .hero {
+    min-height: 180px;
+  }
+  .hero-copy {
+    padding: 18px;
+    max-width: 75%;
+  }
+  .hero h1 {
+    font-size: 26px;
+  }
+  .hero p {
+    font-size: 12px;
+  }
+  .art {
+    width: 29%;
+    transform: scale(0.66);
+    transform-origin: right center;
+    right: 6%;
+  }
+  .sheet {
+    left: 0;
+  }
+  .art-seal {
+    left: 85px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    margin: 12px 0;
+  }
+  .stats button {
+    padding: 12px;
+    gap: 5px;
+  }
+  .list-heading,
+  .tools {
+    padding-inline: 13px;
+  }
+  .list-heading h2 {
+    font-size: 18px;
+  }
+  .docs {
+    min-width: 700px;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .item-fields {
+    grid-template-columns: 1fr 1fr auto;
+  }
+  .item-fields label:first-child {
+    grid-column: 1/-1;
+  }
+  .paper-wrap {
+    padding: 6px;
+  }
+  .paper {
+    padding: 14px;
+    font-size: 11px;
+  }
+  .paper h1 {
+    font-size: 18px;
+  }
+  .dialog-foot {
+    padding: 10px;
+    flex-wrap: wrap;
+  }
+  .dialog-foot button {
+    font-size: 11px;
+    padding: 7px;
+  }
+  .footer {
+    font-size: 9px;
+  }
+}
