@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
-import { Files, HardDrive, Menu, PanelLeftClose, PanelLeftOpen, ChevronRight, Building2 } from 'lucide-react'
+import { HardDrive, Menu, PanelLeftClose, PanelLeftOpen, ChevronRight, Building2 } from 'lucide-react'
+import logo from '@/assets/FoDocsLogo.png'
 import { NAVIGATION } from '@/config/navigation'
 interface Props {
   page: number
@@ -16,9 +17,7 @@ export function MainLayout({ page, mobile, menu, nav, children }: Props) {
       {mobile && <button className="scrim" aria-label="Đóng menu" onClick={() => menu(false)} />}
       <aside id="workspace-sidebar" className={mobile ? 'open' : ''}>
         <div className="brand">
-          <div className="brand-icon">
-            <Files size={24} />
-          </div>
+          <img src={logo} alt="" width={48} height={48} className="size-12 shrink-0 object-contain" />
           <div>
             Fo<span>Docs</span>
             <small>FOTECH SOLUTIONS</small>
@@ -69,7 +68,8 @@ export function MainLayout({ page, mobile, menu, nav, children }: Props) {
             <b>{NAVIGATION[page].label}</b>
           </div>
           <div className="account">
-            <span>FT</span>FoTech Solutions
+            <img src={logo} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" />
+            FoTech Solutions
           </div>
         </header>
         <main>

@@ -65,15 +65,6 @@ aside {
   margin-top: 7px;
   color: #77837f;
 }
-.brand-icon {
-  background: var(--color-primary-600);
-  color: white;
-  width: 41px;
-  height: 41px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-}
 .nav-caption {
   font-size: 9px;
   font-weight: 700;

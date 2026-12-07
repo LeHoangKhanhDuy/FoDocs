@@ -1,10 +1,11 @@
 import { memo } from 'react'
-import { ChevronRight, FolderOpen, Search, X } from 'lucide-react'
+import { ChevronRight, FolderOpen, Search, SlidersHorizontal, X } from 'lucide-react'
 import { FilterDropdown } from '@/components/ui/Dropdown'
 import { Input } from '@/components/ui/Input'
 import { Pagination } from '@/components/ui/Pagination'
 import { DocumentTable } from '@/modules/documents/components/DocumentTable'
 import type { useDocumentsPage } from '@/modules/documents/hooks/useDocumentsPage'
+
 type Props = Pick<
   ReturnType<typeof useDocumentsPage>,
   'page' | 'nav' | 'query' | 'search' | 'filter' | 'options' | 'status' | 'reset' | 'rows' | 'total' | 'open' | 'pageIndex' | 'pageSize' | 'setPageNumber'
@@ -40,7 +41,15 @@ export const DocumentList = memo(function DocumentList({ page, nav, query, searc
             )
           }
         />
-        <FilterDropdown label="Lọc trạng thái" value={status} options={options} onChange={filter} />
+        <FilterDropdown
+          icon={SlidersHorizontal}
+          title="Lọc trạng thái"
+          label={status || 'Mọi trạng thái'}
+          active={Boolean(status)}
+          value={status}
+          options={options}
+          onChange={filter}
+        />
         {(status || query) && (
           <button onClick={reset} className="all">
             Đặt lại
