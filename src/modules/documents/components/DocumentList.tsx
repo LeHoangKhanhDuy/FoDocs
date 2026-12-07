@@ -12,14 +12,17 @@ type Props = Pick<
 >
 export const DocumentList = memo(function DocumentList({ page, nav, query, search, filter, options, status, reset, rows, total, open, pageIndex, pageSize, setPageNumber }: Props) {
   return (
-    <section className="list-panel">
-      <div className="list-heading">
+    <section className="overflow-hidden rounded-lg bg-white">
+      <div className="flex items-center justify-between gap-3 px-5 pt-5 pb-[14px] max-[601px]:px-3 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_p]:mt-1 [&_p]:text-xs [&_p]:text-slate-500">
         <div>
           <h2>{page === 0 ? 'Tài liệu gần đây' : 'Danh sách tài liệu'}</h2>
           <p>{page === 0 ? 'Các báo giá và hợp đồng mới nhất.' : total + ' tài liệu'}</p>
         </div>
         {page === 0 && (
-          <button className="all" onClick={() => nav(1)}>
+          <button
+            className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold text-emerald-700 hover:bg-emerald-50"
+            onClick={() => nav(1)}
+          >
             Xem tất cả
             <ChevronRight className="size-4" />
           </button>
@@ -51,20 +54,23 @@ export const DocumentList = memo(function DocumentList({ page, nav, query, searc
           onChange={filter}
         />
         {(status || query) && (
-          <button onClick={reset} className="all">
+          <button
+            onClick={reset}
+            className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold text-emerald-700 hover:bg-emerald-50"
+          >
             Đặt lại
           </button>
         )}
       </div>
       <DocumentTable rows={rows} onOpen={open} />
       {!rows.length && (
-        <div className="empty">
+        <div className="grid justify-items-center gap-2.5 p-[35px] text-slate-500">
           <FolderOpen />
           {status || query ? 'Không tìm thấy tài liệu phù hợp' : 'Chưa có tài liệu'}
         </div>
       )}
       {page === 0 ? (
-        <div className="list-footer">
+        <div className="px-5 py-3 text-[11px] text-slate-500">
           Hiển thị {rows.length} trên {total} tài liệu
         </div>
       ) : (

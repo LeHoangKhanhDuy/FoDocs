@@ -28,7 +28,7 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
   return (
     <dialog
       ref={dialog}
-      className="editor-dialog"
+      className="ml-auto h-dvh max-h-dvh w-full max-w-[780px] overflow-hidden bg-white p-0 text-slate-800 open:flex open:flex-col animate-slide-in-right data-[closing=true]:animate-slide-out-right backdrop:bg-slate-900/60 print:animate-none print:backdrop:hidden print:open:block print:static print:block print:m-0 print:h-auto print:max-h-none print:min-h-0 print:w-full print:max-w-none print:overflow-visible print:border-0 print:bg-white print:p-0"
       aria-label={view ? 'Xem trước tài liệu' : 'Soạn tài liệu'}
       onCancel={(e) => {
         e.preventDefault()
@@ -39,7 +39,7 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
       }}
       data-closing={closing}
     >
-      <div className="dialog-head">
+      <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-[22px] py-[14px] print:hidden [&_small]:font-semibold [&_small]:text-emerald-700 [&_h2]:text-xl [&_h2]:font-semibold">
         <div>
           <small>{d.code}</small>
           <h2>{view ? 'Xem trước tài liệu' : 'Soạn tài liệu'}</h2>
@@ -49,7 +49,7 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
         </button>
       </div>
       {view ? (
-        <div className="paper-wrap">
+        <div className="overflow-auto bg-slate-100 p-[20px] max-[601px]:p-[6px] print:static print:block print:m-0 print:h-auto print:max-h-none print:min-h-0 print:w-full print:max-w-none print:overflow-visible print:border-0 print:bg-white print:p-0">
           <DocumentPaper d={d} />
         </div>
       ) : (
@@ -59,7 +59,7 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
             e.preventDefault()
             if (valid()) onSave(d)
           }}
-          className="edit-form"
+          className="overflow-auto px-[22px] pb-[22px] [&_h3]:mt-5 [&_h3]:mb-2.5 [&_h3]:text-base [&_h3]:font-semibold [&_label]:grid [&_label]:gap-1 [&_label]:text-xs [&_label]:text-slate-700 [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-slate-300 [&_input]:px-2.5 [&_input]:py-2 [&_input]:text-sm [&_textarea]:w-full [&_textarea]:rounded-md [&_textarea]:border [&_textarea]:border-slate-300 [&_textarea]:p-2.5 [&_summary]:mb-2 [&_summary]:cursor-pointer [&_summary]:font-semibold [&_summary]:text-emerald-700"
         >
           <DocumentFields d={d} patch={patch} changeKind={changeKind} />
           <ScheduleFields d={d} patch={patch} />
@@ -68,7 +68,7 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
           <details open={d.schedule ? undefined : true}>
             <summary>Chỉnh nội dung điều khoản</summary>
             {d.schedule && (
-              <p className="input-note">
+              <p className="mt-1.5 mb-3 text-xs text-slate-500">
                 Mỗi điều gồm một dòng tiêu đề và nội dung bên dưới. Cách các điều bằng một dòng trống. Các trường trong dấu ngoặc kép nhọn được điền tự động khi in.
               </p>
             )}
@@ -77,7 +77,7 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
           {!d.schedule && (
             <button
               type="button"
-              className="secondary mt-4"
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 mt-4"
               onClick={() =>
                 patch({
                   schedule: scheduleFor(d.kind, d.date || initial.date || localDate()),
@@ -90,25 +90,38 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
           )}
         </form>
       )}
-      {error && <p role="alert">{error}</p>}
-      <footer className="dialog-foot">
-        <button className="secondary mr-auto" onClick={closeDrawer}>
+      {error && (
+        <p className="px-[22px] py-1.5 text-rose-700" role="alert">
+          {error}
+        </p>
+      )}
+      <footer className="flex items-center justify-end gap-2 border-t border-slate-200 px-[22px] py-[14px] max-[601px]:flex-wrap max-[601px]:p-2.5 print:hidden">
+        <button
+          className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 mr-auto"
+          onClick={closeDrawer}
+        >
           Hủy
         </button>
         {view ? (
           <>
-            <button className="secondary" onClick={() => show(false)}>
+            <button
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+              onClick={() => show(false)}
+            >
               <Pencil size={16} />
               Chỉnh sửa
             </button>
-            <button className="secondary" onClick={() => window.print()}>
+            <button
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+              onClick={() => window.print()}
+            >
               <Printer size={16} />
               In / Lưu PDF
             </button>
           </>
         ) : (
           <button
-            className="secondary"
+            className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
             onClick={() => {
               if (valid()) show(true)
             }}
@@ -118,7 +131,7 @@ export function DocumentEditor({ initial, docs, onSave, onClose, preview }: Prop
           </button>
         )}
         <button
-          className="primary"
+          className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold bg-primary-600 text-white hover:bg-primary-700"
           onClick={() => {
             if (view || valid()) onSave(d)
           }}

@@ -8,6 +8,6 @@ createRoot(document.getElementById('root')!).render(
     <Suspense fallback={<p className="p-6 text-slate-500">Đang mở tài liệu…</p>}>
       <DocumentsPage />
     </Suspense>
-    <Toaster richColors position="bottom-right" />
+    <Toaster className="print:hidden" richColors position="bottom-right" />
   </>,
 )

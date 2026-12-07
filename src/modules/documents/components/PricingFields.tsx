@@ -11,12 +11,15 @@ export function PricingFields({ d, patch }: Props) {
     <>
       <h3>Hạng mục dịch vụ</h3>
       {d.schedule && (d.kind === DOCUMENT_KINDS[2] || d.kind === DOCUMENT_KINDS[3]) && (
-        <p className="input-note">
+        <p className="mt-1.5 mb-3 text-xs text-slate-500">
           Nhập giá cho toàn bộ kỳ dịch vụ từ {dateLabel(d.schedule.start)} đến {dateLabel(d.schedule.end)}.
         </p>
       )}
       {d.items.map((it, i) => (
-        <div className="item-fields" key={i}>
+        <div
+          className="mb-2.5 grid grid-cols-[2fr_.7fr_1fr_auto] items-end gap-3 max-[601px]:grid-cols-[1fr_1fr_auto] max-[601px]:[&>label:first-child]:col-span-full [&_button]:p-2"
+          key={i}
+        >
           {(['name', 'quantity', 'price'] as const).map((k, j) => (
             <label key={k}>
               {['Tên hạng mục', 'Số lượng', 'Đơn giá (đ)'][j]}
@@ -48,7 +51,7 @@ export function PricingFields({ d, patch }: Props) {
         </div>
       ))}
       <button
-        className="secondary"
+        className="inline-flex items-center justify-center gap-2 rounded-lg px-[14px] py-[9px] text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
         type="button"
         onClick={() =>
           patch({
@@ -59,7 +62,7 @@ export function PricingFields({ d, patch }: Props) {
         <Plus size={16} />
         Thêm hạng mục
       </button>
-      <div className="fields mt-4">
+      <div className="grid grid-cols-2 gap-3 max-[601px]:grid-cols-1 mt-4">
         <label>
           Thuế (%)
           <input type="number" min="0" max="100" step="0.01" value={d.tax} onChange={(e) => patch({ tax: Number(e.target.value) })} />

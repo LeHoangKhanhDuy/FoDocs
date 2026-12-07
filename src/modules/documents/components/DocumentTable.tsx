@@ -13,8 +13,8 @@ interface Props {
 }
 export const DocumentTable = memo(function DocumentTable({ rows, onOpen }: Props) {
   return (
-    <div className="table-scroll">
-      <table className="docs">
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[1040px] border-collapse text-left whitespace-nowrap max-[601px]:min-w-[700px] [&_th]:border-y [&_th]:border-slate-100 [&_th]:bg-slate-50 [&_th]:p-2.5 [&_th]:text-[11px] [&_th]:font-semibold [&_th]:tracking-wider [&_th]:text-slate-500 [&_th]:uppercase [&_td]:border-b [&_td]:border-slate-100 [&_td]:px-2.5 [&_td]:py-3 [&_td]:text-xs [&_td]:text-slate-600 [&_tr>:first-child]:pl-5 [&_tbody_tr:hover]:bg-slate-50">
         <thead>
           <tr>
             {COLUMNS.map((t) => (
@@ -27,13 +27,18 @@ export const DocumentTable = memo(function DocumentTable({ rows, onOpen }: Props
             <tr key={d.id} onClick={() => onOpen(d)} className="cursor-pointer">
               <td>
                 <button
-                  className="doc-title"
+                  className="flex items-center gap-3 text-left [&_b]:block [&_b]:text-[13px] [&_b]:font-semibold [&_b]:text-slate-800 [&_small]:mt-1 [&_small]:block [&_small]:text-[11px] [&_small]:text-slate-500 [&_i]:mx-1 [&_i]:not-italic"
                   onClick={(e) => {
                     e.stopPropagation()
                     onOpen(d)
                   }}
                 >
-                  <span className={cn('doc-icon', d.kind === DOCUMENT_KINDS[0] ? 'blue' : 'purple')}>
+                  <span
+                    className={cn(
+                      'inline-grid h-[38px] w-[34px] place-items-center rounded-lg',
+                      d.kind === DOCUMENT_KINDS[0] ? 'bg-sky-50 text-sky-700' : 'bg-violet-50 text-violet-600',
+                    )}
+                  >
                     {d.kind === DOCUMENT_KINDS[0] ? <FileText size={18} /> : <FileSignature size={18} />}
                   </span>
                   <span>
@@ -45,7 +50,7 @@ export const DocumentTable = memo(function DocumentTable({ rows, onOpen }: Props
                 </button>
               </td>
               <td>{d.client}</td>
-              <td className="date">{dateLabel(d.date)}</td>
+              <td>{dateLabel(d.date)}</td>
               <td>
                 <Badge dot tone={STATUS_TONE[d.status]}>
                   {d.status}
@@ -53,7 +58,7 @@ export const DocumentTable = memo(function DocumentTable({ rows, onOpen }: Props
               </td>
               <td>
                 <button
-                  className="row-open"
+                  className="grid size-7 place-items-center rounded-md text-slate-500 hover:bg-emerald-50 hover:text-emerald-700"
                   aria-label={'Xem ' + d.code}
                   onClick={(e) => {
                     e.stopPropagation()

@@ -8,14 +8,14 @@ interface Props {
 }
 export function DocumentPaper({ d }: Props) {
   return (
-    <article className="paper">
-      <header>
+    <article className="mx-auto min-h-[770px] max-w-[760px] bg-white p-9 leading-[1.55] wrap-anywhere text-[#172c22] max-[601px]:p-[14px] max-[601px]:text-[11px] print:text-[11pt] print:leading-[1.42] print:static print:block print:m-0 print:h-auto print:max-h-none print:min-h-0 print:w-full print:max-w-none print:overflow-visible print:border-0 print:bg-white print:p-0">
+      <header className="flex justify-between gap-3 border-b-2 border-emerald-800 pb-2.5 text-emerald-800 print:[print-color-adjust:exact]">
         <b>{d.supplier}</b>
         <span>{d.code}</span>
       </header>
-      <p className="paper-date">Ngày {dateLabel(d.date)}</p>
-      <h1>{d.title}</h1>
-      <div className="parties">
+      <p className="mt-2 text-right text-xs">Ngày {dateLabel(d.date)}</p>
+      <h1 className="my-6 text-center text-2xl font-bold uppercase max-[601px]:text-lg print:text-[18pt]">{d.title}</h1>
+      <div className="mb-5 grid grid-cols-2 gap-5 [&_small]:block [&_small]:text-slate-500 [&_strong]:block print:[&_section]:break-inside-avoid">
         {[
           {
             title: 'Bên cung cấp (Bên A)',
@@ -52,7 +52,7 @@ export function DocumentPaper({ d }: Props) {
         ))}
       </div>
       {d.schedule && (
-        <div className="period">
+        <div className="my-[15px] flex justify-between gap-3 border-y border-emerald-100 bg-emerald-50 px-2.5 py-2 text-[.92em] print:break-inside-avoid">
           <b>
             {d.kind === DOCUMENT_KINDS[0]
               ? 'Hiệu lực báo giá'
@@ -67,7 +67,7 @@ export function DocumentPaper({ d }: Props) {
           </span>
         </div>
       )}
-      <table>
+      <table className="w-full border-collapse [&_:is(th,td)]:border [&_:is(th,td)]:border-slate-300 [&_:is(th,td)]:p-2 [&_:is(th,td)]:text-right [&_th]:bg-emerald-50 [&_tr>:first-child]:text-left print:[&_tr]:break-inside-avoid print:[&_th]:[print-color-adjust:exact]">
         <thead>
           <tr>
             {['Hạng mục', 'SL', 'Đơn giá (đ)', 'Thành tiền (đ)'].map((t) => (
@@ -86,7 +86,7 @@ export function DocumentPaper({ d }: Props) {
           ))}
         </tbody>
       </table>
-      <div className="totals">
+      <div className="mt-2.5 mb-[15px] ml-auto max-w-[280px] print:break-inside-avoid [&_p]:flex [&_p]:justify-between [&_p]:gap-3 [&_p:last-child]:border-t [&_p:last-child]:border-slate-300 [&_p:last-child]:pt-1">
         <p>
           Tạm tính <b>{formatCurrency(subtotal(d))}</b>
         </p>
@@ -97,8 +97,8 @@ export function DocumentPaper({ d }: Props) {
           Tổng cộng <b>{formatCurrency(total(d))}</b>
         </p>
       </div>
-      <h3>{d.kind === DOCUMENT_KINDS[0] ? 'Điều kiện báo giá' : 'Điều khoản hợp đồng'}</h3>
-      <div className="terms">
+      <h3 className="break-after-avoid font-bold">{d.kind === DOCUMENT_KINDS[0] ? 'Điều kiện báo giá' : 'Điều khoản hợp đồng'}</h3>
+      <div className="whitespace-pre-line">
         {d.schedule
           ? renderTerms(d)
               .trim()
@@ -106,7 +106,10 @@ export function DocumentPaper({ d }: Props) {
               .map((block, i) => {
                 const [heading, ...body] = block.split('\n')
                 return (
-                  <section className="article" key={i}>
+                  <section
+                    className="my-2.5 print:break-inside-avoid [&_h4]:break-after-avoid [&_h4]:font-semibold [&_h4]:text-emerald-900 [&_p]:[orphans:3] [&_p]:[widows:3]"
+                    key={i}
+                  >
                     <h4>
                       {d.kind === DOCUMENT_KINDS[0] ? '' : 'Điều '}
                       {i + 1}. {heading}
@@ -117,7 +120,7 @@ export function DocumentPaper({ d }: Props) {
               })
           : d.terms}
       </div>
-      <div className="sign">
+      <div className="mt-[30px] grid grid-cols-2 gap-5 text-center print:mt-5 print:break-inside-avoid [&_small]:block [&_strong]:mt-12 [&_strong]:block">
         <section>
           <b>Đại diện bên A</b>
           <small>(Ký, ghi rõ họ tên)</small>

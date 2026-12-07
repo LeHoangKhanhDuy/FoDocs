@@ -39,7 +39,7 @@ export function DocumentFields({ d, patch, changeKind }: Props) {
   return (
     <>
       <h3>Thông tin tài liệu</h3>
-      <div className="fields">
+      <div className="grid grid-cols-2 gap-3 max-[601px]:grid-cols-1">
         <ChoiceGroup label="Loại tài liệu" options={DOCUMENT_KINDS} value={d.kind} onChange={changeKind} />
         {field('Mã tài liệu', 'code', true)}
         {field('Tên tài liệu', 'title', true)}
@@ -47,7 +47,7 @@ export function DocumentFields({ d, patch, changeKind }: Props) {
         <ChoiceGroup label="Trạng thái" options={DOCUMENT_STATUSES} value={d.status} onChange={(status) => patch({ status })} />
       </div>
       <h3>Bên cung cấp</h3>
-      <div className="fields">
+      <div className="grid grid-cols-2 gap-3 max-[601px]:grid-cols-1">
         {field('Tên đơn vị', 'supplier', true)}
         {field('Mã số thuế', 'supplierTax')}
         {field('Địa chỉ', 'supplierAddress')}
@@ -56,7 +56,7 @@ export function DocumentFields({ d, patch, changeKind }: Props) {
         {field('Email liên hệ', 'supplierEmail')}
       </div>
       <h3>Khách hàng</h3>
-      <div className="fields">
+      <div className="grid grid-cols-2 gap-3 max-[601px]:grid-cols-1">
         {field('Tên khách hàng', 'client', true)}
         {field('Mã số thuế', 'taxId')}
         {field('Địa chỉ', 'address')}

@@ -1,14 +1,4 @@
 @import 'tailwindcss';
-@import '@/styles/workspace.css';
-@import '@/styles/navigation.css';
-@import '@/styles/overview.css';
-@import '@/styles/artwork.css';
-@import '@/styles/documents.css';
-@import '@/styles/table.css';
-@import '@/styles/editor.css';
-@import '@/styles/paper.css';
-@import '@/styles/responsive.css';
-@import '@/styles/print.css';
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -93,4 +83,9 @@
       transform: translateX(0);
     }
   }
+}
+
+@page {
+  size: A4;
+  margin: 16mm;
 }
