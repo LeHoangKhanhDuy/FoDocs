@@ -18,7 +18,7 @@ export function DocumentPaper({ d }: Props) {
       <div className="mb-5 grid grid-cols-2 gap-5 [&_small]:block [&_small]:text-slate-500 [&_strong]:block print:[&_section]:break-inside-avoid">
         {[
           {
-            title: 'Bên cung cấp (Bên A)',
+            title: d.kind === 'Hợp đồng mua bán' ? 'Bên bán (Bên A)' : 'Bên cung cấp (Bên A)',
             name: d.supplier,
             address: d.supplierAddress,
             tax: d.supplierTax,
@@ -27,7 +27,7 @@ export function DocumentPaper({ d }: Props) {
             email: d.supplierEmail,
           },
           {
-            title: 'Khách hàng (Bên B)',
+            title: d.kind === 'Hợp đồng mua bán' ? 'Bên mua (Bên B)' : 'Khách hàng (Bên B)',
             name: d.client,
             address: d.address,
             tax: d.taxId,
@@ -58,9 +58,11 @@ export function DocumentPaper({ d }: Props) {
               ? 'Hiệu lực báo giá'
               : d.kind === DOCUMENT_KINDS[1]
                 ? 'Thời gian triển khai'
-                : d.kind === DOCUMENT_KINDS[2]
-                  ? 'Kỳ thuê website'
-                  : 'Thời hạn sử dụng'}
+                : d.kind === 'Hợp đồng mua bán'
+                  ? 'Thời hạn bàn giao'
+                  : d.kind === 'Hợp đồng thuê'
+                    ? 'Kỳ thuê website'
+                    : 'Thời hạn sử dụng'}
           </b>
           <span>
             {dateLabel(d.schedule.start)} – {dateLabel(d.schedule.end)}

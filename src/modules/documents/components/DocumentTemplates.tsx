@@ -1,7 +1,7 @@
-import { FileText, PenTool, CalendarDays, Globe, ChevronRight } from 'lucide-react'
+import { FileText, PenTool, ShoppingBag, Globe, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/cn'
-import { DOCUMENT_KINDS, type Kind } from '@/modules/documents/types/documents.types'
-const ICONS = [FileText, PenTool, CalendarDays, Globe]
+import { DOCUMENT_KINDS, TEMPLATE_LABELS, type Kind } from '@/modules/documents/types/documents.types'
+const ICONS = [FileText, PenTool, ShoppingBag, Globe]
 const COLORS = ['bg-emerald-50 text-emerald-700', 'bg-violet-50 text-violet-600', 'bg-amber-50 text-amber-700', 'bg-sky-50 text-sky-700']
 interface Props {
   create: (kind: Kind) => void
@@ -16,7 +16,7 @@ export function DocumentTemplates({ create }: Props) {
             <span className={cn('inline-grid size-9 place-items-center rounded-lg', COLORS[i])}>
               <Icon />
             </span>
-            <h3 className="my-[15px] text-[17px] font-semibold">{k} website</h3>
+            <h3 className="my-[15px] text-[17px] font-semibold">{TEMPLATE_LABELS[k]}</h3>
             <span className="flex items-center text-xs text-emerald-700">
               Dùng mẫu <ChevronRight size={15} />
             </span>

@@ -1,5 +1,5 @@
 import { ChoiceGroup } from '@/components/ui/ChoiceGroup'
-import { DOCUMENT_KINDS, DOCUMENT_STATUSES, type Kind, type Doc } from '@/modules/documents/types/documents.types'
+import { DOCUMENT_KINDS, TEMPLATE_LABELS, DOCUMENT_STATUSES, type Kind, type Doc } from '@/modules/documents/types/documents.types'
 interface Props {
   d: Doc
   patch: (v: Partial<Doc>) => void
@@ -40,13 +40,19 @@ export function DocumentFields({ d, patch, changeKind }: Props) {
     <>
       <h3>Thông tin tài liệu</h3>
       <div className="grid grid-cols-2 gap-3 max-[601px]:grid-cols-1">
-        <ChoiceGroup label="Loại tài liệu" options={DOCUMENT_KINDS} value={d.kind} onChange={changeKind} />
+        <ChoiceGroup
+          label="Loại tài liệu"
+          options={d.kind === 'Hợp đồng thuê' ? [...DOCUMENT_KINDS, d.kind] : DOCUMENT_KINDS}
+          labels={TEMPLATE_LABELS}
+          value={d.kind}
+          onChange={changeKind}
+        />
         {field('Mã tài liệu', 'code', true)}
         {field('Tên tài liệu', 'title', true)}
         {field('Ngày lập', 'date', true)}
         <ChoiceGroup label="Trạng thái" options={DOCUMENT_STATUSES} value={d.status} onChange={(status) => patch({ status })} />
       </div>
-      <h3>Bên cung cấp</h3>
+      <h3>{d.kind === 'Hợp đồng mua bán' ? 'Bên bán' : 'Bên cung cấp'}</h3>
       <div className="grid grid-cols-2 gap-3 max-[601px]:grid-cols-1">
         {field('Tên đơn vị', 'supplier', true)}
         {field('Mã số thuế', 'supplierTax')}
@@ -55,7 +61,7 @@ export function DocumentFields({ d, patch, changeKind }: Props) {
         {field('Chức vụ', 'supplierRole')}
         {field('Email liên hệ', 'supplierEmail')}
       </div>
-      <h3>Khách hàng</h3>
+      <h3>{d.kind === 'Hợp đồng mua bán' ? 'Bên mua' : 'Khách hàng'}</h3>
       <div className="grid grid-cols-2 gap-3 max-[601px]:grid-cols-1">
         {field('Tên khách hàng', 'client', true)}
         {field('Mã số thuế', 'taxId')}

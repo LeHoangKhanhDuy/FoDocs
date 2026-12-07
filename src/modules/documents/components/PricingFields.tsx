@@ -9,8 +9,8 @@ interface Props {
 export function PricingFields({ d, patch }: Props) {
   return (
     <>
-      <h3>Hạng mục dịch vụ</h3>
-      {d.schedule && (d.kind === DOCUMENT_KINDS[2] || d.kind === DOCUMENT_KINDS[3]) && (
+      <h3>{d.kind === 'Hợp đồng mua bán' ? 'Danh mục mua bán' : 'Hạng mục dịch vụ'}</h3>
+      {d.schedule && (d.kind === 'Hợp đồng thuê' || d.kind === DOCUMENT_KINDS[3]) && (
         <p className="mt-1.5 mb-3 text-xs text-slate-500">
           Nhập giá cho toàn bộ kỳ dịch vụ từ {dateLabel(d.schedule.start)} đến {dateLabel(d.schedule.end)}.
         </p>

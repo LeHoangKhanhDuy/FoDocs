@@ -35,13 +35,21 @@ export function ScheduleFields({ d, patch }: Props) {
       {' '}
       {d.schedule && (
         <>
-          <h3>{d.kind === DOCUMENT_KINDS[0] ? 'Hiệu lực báo giá' : d.kind === DOCUMENT_KINDS[1] ? 'Tiến độ và thanh toán' : 'Kỳ dịch vụ và thanh toán'}</h3>
+          <h3>
+            {d.kind === DOCUMENT_KINDS[0]
+              ? 'Hiệu lực báo giá'
+              : d.kind === DOCUMENT_KINDS[1]
+                ? 'Tiến độ và thanh toán'
+                : d.kind === 'Hợp đồng mua bán'
+                  ? 'Bàn giao và thanh toán'
+                  : 'Kỳ dịch vụ và thanh toán'}
+          </h3>
           <div className="grid grid-cols-2 gap-3 max-[601px]:grid-cols-1">
             {scheduleField('Từ ngày', 'start')}
             {scheduleField('Đến hết ngày', 'end')}
-            {(d.kind === DOCUMENT_KINDS[0] || d.kind === DOCUMENT_KINDS[1]) && scheduleField('Tạm ứng (%)', 'advance', 0, 100)}
+            {(d.kind === DOCUMENT_KINDS[0] || d.kind === DOCUMENT_KINDS[1] || d.kind === 'Hợp đồng mua bán') && scheduleField('Tạm ứng (%)', 'advance', 0, 100)}
             {d.kind !== DOCUMENT_KINDS[0] && scheduleField('Hạn thanh toán (ngày)', 'paymentDays')}
-            {d.kind === DOCUMENT_KINDS[1] && (
+            {(d.kind === DOCUMENT_KINDS[1] || d.kind === 'Hợp đồng mua bán') && (
               <>
                 {scheduleField('Thời gian phản hồi nghiệm thu (ngày)', 'review')}
                 {scheduleField('Bảo hành sau nghiệm thu (ngày)', 'warranty')}

@@ -7,8 +7,15 @@ export interface Schedule {
   paymentDays: number
 }
 
-export const DOCUMENT_KINDS = ['Báo giá', 'Hợp đồng thiết kế', 'Hợp đồng thuê', 'Hợp đồng sử dụng'] as const
-export type Kind = (typeof DOCUMENT_KINDS)[number]
+export const DOCUMENT_KINDS = ['Báo giá', 'Hợp đồng thiết kế', 'Hợp đồng mua bán', 'Hợp đồng sử dụng'] as const
+export type Kind = (typeof DOCUMENT_KINDS)[number] | 'Hợp đồng thuê'
+export const TEMPLATE_LABELS: Record<Kind, string> = {
+  'Báo giá': 'Mẫu báo giá',
+  'Hợp đồng thiết kế': 'Hợp đồng thiết kế website',
+  'Hợp đồng mua bán': 'Hợp đồng mua bán',
+  'Hợp đồng sử dụng': 'Hợp đồng sử dụng',
+  'Hợp đồng thuê': 'Hợp đồng thuê',
+}
 export const DOCUMENT_STATUSES = ['Bản nháp', 'Đã gửi', 'Đã duyệt'] as const
 export type Status = (typeof DOCUMENT_STATUSES)[number]
 export interface Item {

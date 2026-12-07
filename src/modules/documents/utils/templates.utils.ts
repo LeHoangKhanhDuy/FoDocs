@@ -3,7 +3,7 @@ import type { Doc, Kind, Schedule } from '@/modules/documents/types/documents.ty
 import { total } from '@/modules/documents/utils/pricing.utils'
 export function scheduleFor(kind: Kind, date: string): Schedule {
   const end = new Date(date + 'T12:00:00Z')
-  end.setUTCDate(end.getUTCDate() + (kind === 'Báo giá' ? 14 : kind === 'Hợp đồng thiết kế' ? 29 : 364))
+  end.setUTCDate(end.getUTCDate() + (kind === 'Báo giá' ? 14 : kind === 'Hợp đồng thiết kế' || kind === 'Hợp đồng mua bán' ? 29 : 364))
   return {
     start: date,
     end: end.toISOString().slice(0, 10),
@@ -51,6 +51,25 @@ Khi nghiệm thu, Bên A bàn giao tài khoản quản trị và hướng dẫn 
 
 Bảo hành
 Bên A sửa miễn phí lỗi khiến chức năng hoạt động sai so với phạm vi nghiệm thu trong {{baoHanh}} ngày kể từ ngày nghiệm thu. Bên B gửi mô tả và các bước tái hiện lỗi. Yêu cầu tính năng mới, sự cố do tự sửa mã hoặc do nhà cung cấp bên ngoài được báo chi phí trước khi xử lý.
+` + COMMON_TERMS,
+  'Hợp đồng mua bán':
+    `Đối tượng mua bán
+Bên A bán và Bên B mua các hạng mục trong bảng trên theo số lượng, mô tả và đơn giá đã ghi. Đối với website, bộ bàn giao gồm bản triển khai, tài khoản quản trị và hướng dẫn vận hành. Tên miền, mã nguồn và giấy phép của bên thứ ba thuộc phạm vi bàn giao khi được liệt kê trong bảng.
+
+Giá và thanh toán
+Tổng giá mua là {{gia}}. Bên B thanh toán trước {{tyLe}}%, tương ứng {{tamUng}}, trong {{hanTra}} ngày kể từ ngày ký. Số tiền còn lại là {{conLai}}, đến hạn trong {{hanTra}} ngày kể từ ngày hai bên ký biên bản nghiệm thu.
+
+Thời hạn và phương thức bàn giao
+Bên A thực hiện bàn giao từ ngày {{batDau}} đến hết ngày {{ketThuc}}. Hai bên lập biên bản ghi từng hạng mục, số lượng, tình trạng và ngày tiếp nhận. Đối với tài khoản và tệp điện tử, Bên A gửi qua kênh bảo mật cho người đại diện Bên B. Bên B đổi thông tin xác thực sau khi nhận.
+
+Kiểm tra và nghiệm thu
+Trong {{nghiemThu}} ngày kể từ khi nhận đủ hạng mục, Bên B đối chiếu với danh mục mua bán, ký nghiệm thu hoặc thông báo bằng văn bản phần còn thiếu, sai quy cách hoặc lỗi vận hành. Bên A bổ sung hoặc sửa lỗi và gửi lại để hai bên xác nhận.
+
+Quyền đối với sản phẩm
+Bên A bảo đảm có quyền cung cấp các hạng mục đã bán. Sau khi Bên B thanh toán đủ, Bên A hoàn tất việc chuyển giao quyền quản trị và các quyền tài sản được liệt kê trong danh mục mua bán. Thành phần do bên thứ ba cấp phép tiếp tục được sử dụng theo giấy phép đi kèm.
+
+Bảo hành sau bàn giao
+Trong {{baoHanh}} ngày kể từ ngày nghiệm thu, Bên A tiếp nhận và sửa miễn phí các lỗi của sản phẩm so với mô tả trong bảng. Bên B cung cấp thông tin để tái hiện lỗi. Các yêu cầu nâng cấp và chi phí phát sinh cần được Bên B chấp thuận trước khi thực hiện.
 ` + COMMON_TERMS,
   'Hợp đồng thuê':
     `Dịch vụ cho thuê và kích hoạt

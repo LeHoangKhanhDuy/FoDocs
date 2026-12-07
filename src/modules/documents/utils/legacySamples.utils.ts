@@ -1,12 +1,13 @@
-import { DOCUMENT_KINDS, type Doc, type Status } from '@/modules/documents/types/documents.types'
+import { type Doc, type Status } from '@/modules/documents/types/documents.types'
 import { DOCUMENT_TEMPLATES, scheduleFor } from '@/modules/documents/utils/templates.utils'
 
+const LEGACY_KINDS: Doc['kind'][] = ['Báo giá', 'Hợp đồng thiết kế', 'Hợp đồng thuê', 'Hợp đồng sử dụng']
 const LEGACY_SAMPLES: [number, string, string, number, Status][] = [
   [0, 'Báo giá website thương mại điện tử', 'An Nhiên Store', 24500000, 'Đã gửi'],
   [1, 'Hợp đồng thiết kế website doanh nghiệp', 'Minh Phát Group', 32000000, 'Đã duyệt'],
   [2, 'Hợp đồng thuê website bán hàng', 'Mộc Studio', 6000000, 'Đã duyệt'],
   [0, 'Báo giá thiết kế landing page', 'Luna Beauty', 8500000, 'Bản nháp'],
-  [3, 'Hợp đồng sử dụng website', 'An Việt Travel', 12000000, 'Đã gửi'],
+  [3, 'Hợp đồng sử dụng dịch', 'An Việt Travel', 12000000, 'Đã gửi'],
   [0, 'Báo giá nâng cấp website', 'Nội thất Mộc An', 15000000, 'Bản nháp'],
 ]
 const EARLY_TERMS = [
@@ -18,7 +19,7 @@ const EARLY_TERMS = [
 export function isOriginalSample(d: Doc) {
   const index = LEGACY_SAMPLES.findIndex(
     ([kind, title, client, price, status]) =>
-      d.kind === DOCUMENT_KINDS[kind] &&
+      d.kind === LEGACY_KINDS[kind] &&
       d.title === title &&
       d.client === client &&
       d.status === status &&
@@ -32,7 +33,7 @@ export function isOriginalSample(d: Doc) {
     return false
   const codes = ['BG-001', 'TK-001', 'TH-001', 'BG-002', 'SD-001', 'BG-003']
   if (d.code.replace(/-\d{4}-/, '-') !== codes[index]) return false
-  if (!d.schedule) return d.terms === EARLY_TERMS[DOCUMENT_KINDS.indexOf(d.kind)]
+  if (!d.schedule) return d.terms === EARLY_TERMS[LEGACY_KINDS.indexOf(d.kind)]
   if (d.terms !== DOCUMENT_TEMPLATES[d.kind] || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return false
   const defaults = scheduleFor(d.kind, d.date)
   return (Object.keys(defaults) as (keyof typeof defaults)[]).every((key) => d.schedule?.[key] === defaults[key])
